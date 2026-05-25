@@ -96,6 +96,26 @@ Permite **compartilhar recursos AWS** entre contas dentro ou fora de uma organiz
 
 **Na prova:** "compartilhar recursos entre contas AWS" = RAM.
 
+### AWS Service Catalog
+
+Permite criar e gerenciar um **catálogo de produtos de TI aprovados** (templates CloudFormation) para que equipes possam provisionar recursos com governança.
+
+- Administradores definem portfólios com produtos pré-aprovados
+- Usuários fazem self-service sem precisar de permissões amplas
+- Garante conformidade e padronização
+
+**Na prova:** "self-service de infraestrutura com governança" ou "catálogo de produtos aprovados" = Service Catalog.
+
+### AWS License Manager
+
+Gerencia **licenças de software** (Microsoft, Oracle, SAP etc.) na AWS e on-premises.
+
+- Rastreia uso de licenças
+- Define regras para evitar violações de licenciamento
+- Integra-se com Organizations para visão multi-conta
+
+**Na prova:** "gerenciar licenças de software" = License Manager.
+
 ---
 
 ## Como os serviços se complementam
@@ -127,3 +147,5 @@ graph TD
 | Provisionar contas novas padronizadas | Control Tower Account Factory |
 | Compartilhar recursos entre contas | AWS RAM |
 | Agrupar contas logicamente | Organizational Units (OUs) |
+| Self-service de infra com governança | Service Catalog |
+| Gerenciar licenças de software | License Manager |

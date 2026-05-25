@@ -64,6 +64,7 @@ Serviço de **transferência de dados** automatizada entre armazenamento on-prem
 |---|---|
 | **AWS Snow Family** | Dispositivos físicos para transferir petabytes de dados offline (Snowcone, Snowball, Snowmobile) |
 | **AWS Migration Hub** | Painel centralizado para rastrear o progresso de migrações |
+| **AWS Application Discovery Service** | Descobre e coleta informações sobre servidores on-premises para planejar migração |
 | **AWS Transfer Family** | Transferência de arquivos via SFTP, FTPS, FTP para S3/EFS |
 
 ### AWS Snow Family (muito cobrado na prova)
@@ -113,6 +114,9 @@ A AWS define 6 estratégias de migração — conhecidas como os **6 Rs**:
 | **Repurchase** | Trocar por SaaS | Migrar CRM para Salesforce |
 | **Retire** | Desligar o que não é mais necessário | Servidores sem uso |
 | **Retain** | Manter on-premises por enquanto | Sistemas legados complexos |
+| **Relocate** | Mover infraestrutura inteira para a nuvem | VMware Cloud on AWS |
+
+> **Nota:** Algumas fontes citam **7 Rs** (incluindo Relocate). O CLF-C02 pode usar 6 ou 7 Rs — conheça todos.
 
 **Na prova:** saber identificar qual estratégia se aplica a cada cenário.
 
@@ -144,3 +148,5 @@ graph LR
 | Rastrear progresso de migrações | AWS Migration Hub |
 | Migrar sem alterar código | Rehost (lift-and-shift) |
 | Pequenas otimizações na migração | Replatform |
+| Descobrir servidores on-premises para planejar | Application Discovery Service |
+| Transferir arquivos via SFTP/FTPS para S3 | Transfer Family |

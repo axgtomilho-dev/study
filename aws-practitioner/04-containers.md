@@ -48,6 +48,22 @@ Serviço gerenciado de **Kubernetes** na AWS. Kubernetes é um sistema open-sour
 
 **Na prova:** EKS = Kubernetes gerenciado. ECS = orquestração AWS nativa.
 
+### AWS App Runner
+
+Serviço **totalmente gerenciado** para executar aplicações web e APIs containerizadas **sem configurar infraestrutura**.
+
+- Aponte para um repositório de código ou imagem de container e o App Runner cuida do resto
+- Auto scaling, load balancing, criptografia e health checks automáticos
+- Mais simples que ECS/EKS — ideal para desenvolvedores que querem focar no código
+
+**Na prova:** "rodar container web da forma mais simples possível" = App Runner. Se a questão pede mais controle, pense em ECS/EKS.
+
+### AWS Copilot
+
+CLI que simplifica a criação, lançamento e operação de **aplicações containerizadas no ECS e Fargate**. Gera a infraestrutura automaticamente a partir de poucas configurações.
+
+**Na prova:** raramente cobrado diretamente, mas bom saber que existe como ferramenta de produtividade para containers.
+
 ---
 
 ## Comparação ECS vs EKS vs Fargate
@@ -92,3 +108,4 @@ graph TB
 | Containers sem gerenciar servidores | Fargate |
 | Já usa Kubernetes e quer migrar para AWS | EKS |
 | Quer simplicidade sem Kubernetes | ECS + Fargate |
+| Container web sem config de infra | App Runner |

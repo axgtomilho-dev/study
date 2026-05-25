@@ -146,6 +146,23 @@ Hub central que conecta **múltiplas VPCs e redes on-premises** em uma única to
 
 **Na prova:** "conectar muitas VPCs entre si" = Transit Gateway.
 
+### VPC Endpoints
+
+Permitem acessar serviços AWS **sem sair da rede privada** (sem passar pela internet).
+
+| Tipo | Descrição | Exemplo |
+|---|---|---|
+| **Gateway Endpoint** | Gratuito. Funciona apenas para **S3 e DynamoDB** | EC2 em subnet privada acessa S3 sem NAT |
+| **Interface Endpoint** | Usa PrivateLink. Funciona para a maioria dos serviços AWS | Acesso a SQS, KMS, CloudWatch via rede privada |
+
+**Na prova:** "acessar S3 de uma subnet privada sem internet" = VPC Gateway Endpoint. "Acessar serviços AWS de forma privada" = VPC Endpoints.
+
+### AWS PrivateLink
+
+Permite expor um serviço **de forma privada** para outras VPCs ou contas AWS, sem precisar de VPC Peering, VPN ou tráfego pela internet.
+
+**Na prova:** "expor serviço para outra VPC de forma privada" = PrivateLink.
+
 ```mermaid
 graph TB
     subgraph "VPC 10.0.0.0/16"
@@ -254,3 +271,6 @@ graph LR
 | DNS | Route 53 |
 | CDN (cache global) | CloudFront |
 | Otimizar rede global (não cache) | Global Accelerator |
+| Acessar S3/DynamoDB sem internet (gratuito) | VPC Gateway Endpoint |
+| Acessar serviços AWS via rede privada | VPC Interface Endpoint |
+| Expor serviço para outra VPC | PrivateLink |

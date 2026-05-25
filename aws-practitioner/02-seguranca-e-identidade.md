@@ -19,6 +19,25 @@ Serviço **gratuito** que controla quem pode acessar o quê na AWS.
 - Sempre siga o **princípio do menor privilégio** — dê apenas as permissões necessárias
 - IAM é **global** — não é por Região
 - Credenciais de acesso programático = **Access Key + Secret Key** (não são senhas)
+- **Políticas são avaliadas em conjunto** — um Deny explícito sempre vence um Allow
+
+**Tarefas que EXIGEM a conta root (cai na prova):**
+
+- Alterar configurações da conta (nome, e-mail, senha do root)
+- Encerrar a conta AWS
+- Alterar o plano de suporte
+- Ativar acesso IAM ao Billing
+- Restaurar permissões de um usuário IAM
+
+**MFA (Multi-Factor Authentication):**
+
+| Tipo | Descrição |
+|---|---|
+| **Virtual MFA** | App no celular (Google Authenticator, Authy) — gratuito |
+| **Hardware TOTP** | Dispositivo físico que gera códigos (token key fob) |
+| **FIDO2 Security Key** | Chave física USB (YubiKey) — mais seguro |
+
+> **Na prova:** "proteger a conta root" → habilitar **MFA** + não usar para tarefas diárias.
 
 ```mermaid
 graph TD
@@ -80,6 +99,26 @@ graph LR
 ### AWS Directory Service
 
 Permite usar o **Microsoft Active Directory** na AWS. Útil para ambientes híbridos que já usam AD on-premises.
+
+### IAM Access Analyzer
+
+Identifica **recursos compartilhados externamente** — por exemplo, um bucket S3 público ou uma IAM Role que pode ser assumida por outra conta. Analisa políticas para verificar se há acessos não intencionais.
+
+**Na prova:** "identificar recursos compartilhados com entidades externas" ou "verificar se um bucket S3 está acessível publicamente" = IAM Access Analyzer.
+
+### IAM Credential Report e Access Advisor
+
+**Credential Report:**
+
+- Relatório em CSV que lista **todos os usuários IAM** da conta e o status de suas credenciais (senha, access keys, MFA)
+- Útil para auditoria — identifica credenciais antigas, usuários sem MFA etc.
+
+**Access Advisor:**
+
+- Mostra as **permissões concedidas** a um usuário/role e **quando cada serviço foi acessado pela última vez**
+- Ajuda a aplicar o princípio do menor privilégio — remova permissões de serviços não utilizados
+
+**Na prova:** "verificar quais serviços um usuário acessou" = Access Advisor. "Listar status de credenciais de todos os usuários" = Credential Report.
 
 ---
 
@@ -164,6 +203,36 @@ Ajuda a **investigar** a causa raiz de problemas de segurança. Coleta logs auto
 
 ---
 
+## Conformidade e Relatórios
+
+### AWS Artifact
+
+Portal de autoatendimento para acessar **relatórios de conformidade e segurança da AWS** e gerenciar acordos (agreements).
+
+**O que você encontra no Artifact:**
+
+- Relatórios **SOC** (System and Organization Controls)
+- Relatórios **PCI DSS** (Payment Card Industry)
+- Certificações **ISO** (27001, 27017, 27018)
+- Relatórios **FedRAMP**, **HIPAA** e outros
+- **Agreements** — como o BAA (Business Associate Addendum) para HIPAA
+
+**Na prova:** "acessar relatórios de conformidade da AWS" ou "onde encontrar certificação SOC/PCI/ISO" = AWS Artifact. Não confunda com artefatos de código (CodePipeline).
+
+### AWS Audit Manager
+
+Automatiza a **coleta contínua de evidências** para auditorias. Mapeia o uso dos recursos AWS contra frameworks de conformidade (como GDPR, PCI DSS, SOC 2) e gera relatórios prontos para auditoria.
+
+**Na prova:** "automatizar preparação de auditoria" ou "coletar evidências de conformidade automaticamente" = Audit Manager.
+
+### Amazon Security Lake
+
+Serviço que **centraliza dados de segurança** de toda a organização em um data lake construído sobre S3. Normaliza logs de diversas fontes (CloudTrail, VPC Flow Logs, Route 53, fontes de terceiros) no formato **OCSF** (Open Cybersecurity Schema Framework).
+
+**Na prova:** "centralizar dados de segurança de múltiplas fontes em um data lake" = Security Lake.
+
+---
+
 ## Auditoria e Conformidade
 
 ### AWS CloudTrail
@@ -237,3 +306,9 @@ graph LR
 | Conformidade de configuração | Config |
 | Tráfego de rede | VPC Flow Logs |
 | Certificados SSL/TLS | ACM |
+| Relatórios de conformidade (SOC, PCI, ISO) | AWS Artifact |
+| Automatizar coleta de evidências de auditoria | Audit Manager |
+| Centralizar dados de segurança em data lake | Security Lake |
+| Recursos compartilhados externamente | IAM Access Analyzer |
+| Status de credenciais de todos os usuários | IAM Credential Report |
+| Últimos acessos de um usuário a serviços | IAM Access Advisor |

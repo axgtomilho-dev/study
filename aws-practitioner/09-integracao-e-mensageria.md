@@ -127,6 +127,26 @@ Serviço de **envio de e-mails** em escala. Para e-mails transacionais, marketin
 
 **Na prova:** "enviar e-mails em escala" = SES. Diferente do SNS que envia notificações (SMS, push, e-mail simples).
 
+### Amazon AppFlow
+
+Serviço de **integração de dados** entre aplicações SaaS (Salesforce, SAP, Slack, ServiceNow, Google Analytics) e serviços AWS (S3, Redshift, EventBridge).
+
+- Transferência segura sem código
+- Fluxos agendados ou orientados a eventos
+- Transformações básicas de dados
+
+**Na prova:** "integrar dados entre SaaS e AWS" = AppFlow.
+
+### AWS AppSync
+
+Serviço gerenciado para criar APIs **GraphQL** e Pub/Sub em tempo real.
+
+- Integra-se com DynamoDB, Lambda, Aurora e outras fontes
+- Sincronização de dados em tempo real para apps mobile/web
+- Suporta acesso offline com sincronização automática
+
+**Na prova:** "API GraphQL gerenciada" = AppSync.
+
 ---
 
 ## Como os serviços se complementam
@@ -156,3 +176,5 @@ graph TD
 | Barramento de eventos serverless | EventBridge |
 | Envio de e-mails em escala | SES |
 | Fan-out (1 evento → múltiplas filas) | SNS + SQS |
+| Integrar dados entre SaaS e AWS | AppFlow |
+| API GraphQL gerenciada | AppSync |

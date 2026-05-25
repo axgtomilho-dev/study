@@ -143,6 +143,23 @@ Serviço de **transferência de dados** automatizada e acelerada entre on-premis
 
 **Na prova:** "migrar/transferir grandes volumes de dados para a AWS" = DataSync.
 
+### AWS Backup
+
+Serviço centralizado para **gerenciar e automatizar backups** de múltiplos serviços AWS (EC2, EBS, RDS, DynamoDB, EFS, FSx, S3).
+
+- **Backup Plans** — políticas automatizadas de backup (frequência, retenção, regras de transição)
+- **Backup Vault** — armazena backups com criptografia
+- **Cross-Region e Cross-Account** — cópia de backups para outra Região ou conta
+- Suporta conformidade com **AWS Backup Vault Lock** (backups imutáveis)
+
+**Na prova:** "centralizar backups de múltiplos serviços" ou "backup automatizado e gerenciado" = AWS Backup.
+
+### S3 Transfer Acceleration
+
+Acelera uploads para S3 usando **Edge Locations** da CloudFront como ponto de entrada. O dado viaja pela rede backbone da AWS em vez da internet pública.
+
+**Na prova:** "upload rápido de longa distância para S3" = S3 Transfer Acceleration.
+
 ---
 
 ## Comparação dos tipos de armazenamento
@@ -197,3 +214,5 @@ graph TB
 | Integrar storage on-premises com AWS | Storage Gateway |
 | Transferir dados on-premises → AWS | DataSync |
 | Consulta SQL dentro de objeto S3 | S3 Select |
+| Upload rápido para S3 de longa distância | S3 Transfer Acceleration |
+| Centralizar backups de múltiplos serviços | AWS Backup |

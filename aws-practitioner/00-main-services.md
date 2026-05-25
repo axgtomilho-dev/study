@@ -1,4 +1,6 @@
-Vou complementar com serviços importantes que normalmente aparecem em certificações (Cloud Practitioner, SAA, Developer e SysOps).
+# Mapa de Serviços AWS
+
+Mapa completo dos serviços AWS organizados por categoria, com foco nos mais cobrados em certificações (Cloud Practitioner, SAA, Developer e SysOps).
 
 # 1. Cloud Concepts
 
@@ -41,6 +43,7 @@ Segurança:
 * Amazon GuardDuty
 * Amazon Inspector
 * AWS Detective
+* AWS Artifact
 
 Auditoria:
 
@@ -111,6 +114,10 @@ DNS e CDN:
 * Amazon Route 53
 * Amazon CloudFront
 
+APIs:
+
+* Amazon API Gateway
+
 ---
 
 # 6. Armazenamento
@@ -173,6 +180,7 @@ Cache:
 * Amazon Kinesis
 * AWS Lake Formation
 * Amazon OpenSearch Service
+* Amazon QuickSight
 
 ---
 
@@ -210,6 +218,11 @@ Pipeline:
 Operações:
 
 * AWS Systems Manager
+* AWS CloudShell
+
+Frontend:
+
+* AWS Amplify
 
 Monitoramento:
 
@@ -324,6 +337,8 @@ Se tivesse que reduzir tudo para os serviços mais cobrados:
 
 Essa lista cobre grande parte do que aparece repetidamente em Cloud Practitioner e Solutions Architect Associate.
 
+> **Na prova:** O exame CLF-C02 cobra frequentemente a identificação do serviço correto para um cenário. Decore a função principal de cada serviço acima.
+
 ```mermaid
 mindmap
   root((AWS))
@@ -355,6 +370,7 @@ mindmap
       Security_Hub
       CloudHSM
       ACM
+      Artifact
       CloudTrail
       Config
       VPC_Flow_Logs
@@ -392,6 +408,7 @@ mindmap
       Transit_Gateway
       VPN
       Global_Accelerator
+      API_Gateway
 
       Load_Balancers
         ELB
@@ -431,6 +448,7 @@ mindmap
       Kinesis
       OpenSearch
       Lake_Formation
+      QuickSight
 
     Integração
       SQS
@@ -449,6 +467,8 @@ mindmap
       CodePipeline
       CodeStar
       Systems_Manager
+      CloudShell
+      Amplify
       CloudWatch
       XRay
 

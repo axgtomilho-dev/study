@@ -84,6 +84,26 @@ Usa machine learning para recomendar **recursos computacionais otimizados** com 
 
 **Na prova:** "minha instância está superdimensionada, como otimizar?" = Compute Optimizer.
 
+### AWS Cost Anomaly Detection
+
+Usa machine learning para **detectar automaticamente gastos anômalos** e enviar alertas.
+
+- Identifica padrões incomuns de custo (picos inesperados, novos serviços)
+- Alertas por e-mail ou SNS
+- Análise de causa raiz do anomalia
+
+**Na prova:** "detectar gastos inesperados automaticamente" = Cost Anomaly Detection.
+
+### AWS Cost and Usage Report (CUR)
+
+O relatório **mais detalhado** de custos da AWS. Contém dados granulares sobre cada recurso utilizado.
+
+- Exporta para S3 em formato CSV
+- Pode ser analisado com Athena, Redshift ou QuickSight
+- Base para sistemas avançados de chargeback/showback
+
+**Na prova:** "relatório mais detalhado de custos" = Cost and Usage Report (CUR).
+
 ---
 
 ## Suporte
@@ -210,3 +230,5 @@ Três tipos de ofertas gratuitas:
 | Todas as verificações Trusted Advisor | Business Support ou superior |
 | Dados entrando na AWS (ingress) | Gratuito |
 | Dados saindo da AWS (egress) | Cobrado |
+| Detectar gastos anômalos automaticamente | Cost Anomaly Detection |
+| Relatório mais detalhado de custos | Cost and Usage Report (CUR) |

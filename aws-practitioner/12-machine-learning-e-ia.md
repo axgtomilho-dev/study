@@ -108,6 +108,42 @@ Serviço para construir **chatbots e assistentes virtuais** com voz e texto. Mes
 
 **Na prova:** "criar chatbot" ou "assistente virtual conversacional" = Lex.
 
+### Amazon Translate
+
+Serviço de **tradução de idiomas** por machine learning. Traduz texto entre dezenas de idiomas em tempo real.
+
+**Na prova:** "traduzir texto entre idiomas" = Translate.
+
+### Amazon Kendra
+
+Serviço de **busca inteligente** (enterprise search) que usa NLP para encontrar respostas em documentos internos (S3, SharePoint, bases de conhecimento).
+
+**Na prova:** "busca inteligente em documentos da empresa" = Kendra.
+
+---
+
+## IA Generativa
+
+### Amazon Bedrock
+
+Serviço **totalmente gerenciado** para acessar **modelos de fundação** (foundation models) de IA generativa de empresas como Anthropic (Claude), Meta (Llama), Stability AI, Amazon (Titan) e outros.
+
+- Serverless — sem infraestrutura para gerenciar
+- Permite customizar modelos com seus dados (fine-tuning)
+- Integra-se com RAG (Retrieval-Augmented Generation) usando Knowledge Bases
+- Guardrails para controlar saídas dos modelos
+
+**Na prova:** "IA generativa gerenciada" ou "acessar modelos de fundação" = Bedrock.
+
+### Amazon Q
+
+Assistente de IA generativa da AWS para **empresas e desenvolvedores**.
+
+- **Amazon Q Business** — responde perguntas com base nos dados da empresa (documentos, wikis, etc.)
+- **Amazon Q Developer** — assistente de código para desenvolvimento (sugestões, debugging, transformação de código)
+
+**Na prova:** "assistente de IA para desenvolvedores" = Amazon Q Developer. "Assistente de IA para perguntas sobre dados da empresa" = Amazon Q Business.
+
 ---
 
 ## Plataforma de Machine Learning
@@ -166,3 +202,7 @@ graph TD
 | Previsão de demanda/séries temporais | Forecast |
 | Construir/treinar modelos ML | SageMaker |
 | AutoML sem conhecimento profundo | SageMaker Autopilot |
+| Traduzir texto entre idiomas | Translate |
+| Busca inteligente em documentos internos | Kendra |
+| IA generativa (modelos de fundação) | Bedrock |
+| Assistente de IA para desenvolvedores | Amazon Q Developer |

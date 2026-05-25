@@ -126,6 +126,37 @@ Serviço de **cache in-memory** totalmente gerenciado. Melhora performance de le
 
 ---
 
+## Bancos de Dados Especializados (cobrados na prova)
+
+### Amazon Keyspaces
+
+Banco de dados compatível com **Apache Cassandra**, serverless e totalmente gerenciado.
+
+**Na prova:** "compatível com Cassandra" = Amazon Keyspaces.
+
+### Amazon Timestream
+
+Banco de dados de **séries temporais** serverless, otimizado para dados de IoT e operacionais (métricas, logs com timestamp).
+
+**Na prova:** "armazenar dados de séries temporais" ou "dados de IoT com timestamp" = Timestream.
+
+### Amazon QLDB (Quantum Ledger Database)
+
+Banco de dados de **ledger** (livro-razão) totalmente gerenciado. Fornece um log de transações **imutável e verificável criptograficamente**.
+
+- Não é descentralizado (diferente de blockchain)
+- Histórico completo e imutável de todas as mudanças
+
+**Na prova:** "histórico imutável de transações" ou "ledger verificável" = QLDB.
+
+### Amazon MemoryDB for Redis
+
+Banco de dados **in-memory** durável compatível com Redis. Diferente do ElastiCache, o MemoryDB é projetado como **banco de dados primário** (não apenas cache).
+
+**Na prova:** "banco de dados primário in-memory com durabilidade" = MemoryDB. "Cache temporário" = ElastiCache.
+
+---
+
 ## Comparação dos bancos de dados
 
 | Tipo | Serviço | Quando usar |
@@ -172,3 +203,7 @@ graph TD
 | Cache in-memory | ElastiCache |
 | Cache específico para DynamoDB | DAX |
 | Banco relacional que escala sob demanda | Aurora Serverless |
+| Compatível com Cassandra | Keyspaces |
+| Séries temporais (IoT) | Timestream |
+| Histórico imutável de transações | QLDB |
+| Banco primário in-memory (não só cache) | MemoryDB for Redis |

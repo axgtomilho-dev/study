@@ -79,6 +79,29 @@ Serviço gerenciado baseado em **OpenSearch** (fork do Elasticsearch). Para busc
 
 **Na prova:** "busca e análise de logs" = OpenSearch Service.
 
+### Amazon QuickSight
+
+Serviço de **Business Intelligence (BI)** serverless para criar dashboards e visualizações interativas.
+
+- Conecta-se a: S3, RDS, Redshift, Athena, DynamoDB e mais
+- Usa SPICE (Super-fast, Parallel, In-memory Calculation Engine)
+- Suporta ML insights (detecção de anomalias, previsão)
+- **Pay-per-session** — modelo de pagamento diferenciado
+
+**Na prova:** "dashboard de BI" ou "visualização de dados interativa" = QuickSight.
+
+### Amazon MSK (Managed Streaming for Apache Kafka)
+
+Serviço gerenciado para executar **Apache Kafka** na AWS. Alternativa ao Kinesis para quem já usa Kafka.
+
+**Na prova:** "streaming com Apache Kafka" = MSK. "Streaming nativo AWS" = Kinesis.
+
+### AWS Data Exchange
+
+Marketplace para **encontrar, assinar e usar dados de terceiros** na nuvem. Útil para enriquecer dados próprios com dados externos (financeiros, climáticos, demográficos).
+
+**Na prova:** "obter datasets de terceiros" = Data Exchange.
+
 ---
 
 ## Fluxo típico de dados (como os serviços se conectam)
@@ -152,3 +175,6 @@ graph TD
 | Entregar streaming para S3/Redshift | Kinesis Data Firehose |
 | Criar data lake seguro no S3 | Lake Formation |
 | Busca full-text e análise de logs | OpenSearch Service |
+| Dashboard de BI serverless | QuickSight |
+| Streaming com Apache Kafka | MSK |
+| Dados de terceiros na nuvem | Data Exchange |

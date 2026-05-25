@@ -14,6 +14,38 @@ Serviço que fornece **servidores virtuais** (instâncias) na nuvem com capacida
 - Security Groups controlam o tráfego de rede da instância
 - **User Data** — script executado na inicialização da instância (bootstrapping)
 
+**AMI (Amazon Machine Image):**
+
+Template que contém a configuração do SO, aplicações e dados para lançar uma instância EC2. Funciona como uma "imagem" do servidor.
+
+- **AMIs públicas** — fornecidas pela AWS e pela comunidade (ex.: Amazon Linux, Ubuntu)
+- **AMIs do AWS Marketplace** — fornecidas por vendors com software pré-configurado
+- **AMIs personalizadas** — criadas pelo cliente a partir de instâncias existentes
+- AMIs são **regionais** — para usar em outra Região, é preciso copiá-la
+
+**Na prova:** "template para lançar instâncias com configuração pré-definida" = AMI.
+
+**Armazenamento: Instance Store vs EBS:**
+
+| Característica | Instance Store | EBS |
+|---|---|---|
+| Persistência | **Efêmero** — dados perdidos ao parar/terminar | **Persistente** — dados mantidos |
+| Localização | Disco físico no host da instância | Volume de rede independente |
+| Performance | Muito alta (I/O local) | Alta (rede otimizada) |
+| Uso ideal | Cache, buffers, dados temporários | Bancos de dados, SO, dados importantes |
+
+**Na prova:** Instance Store = armazenamento **temporário** de alta performance. EBS = armazenamento **persistente** (padrão). Se a instância parar, dados no Instance Store são **perdidos**.
+
+**Elastic IP:**
+
+Endereço IPv4 **estático** que você pode associar a uma instância EC2. Diferente do IP público padrão, o Elastic IP **não muda** quando a instância é parada e reiniciada.
+
+- É **gratuito** enquanto estiver associado a uma instância em execução
+- **Cobra** se alocado mas **não associado** a uma instância (para evitar desperdício de IPs)
+- Limite padrão: 5 Elastic IPs por Região
+
+**Na prova:** "IP fixo para EC2" = Elastic IP.
+
 **Famílias de instâncias (simplificado):**
 
 | Família | Otimizada para | Exemplo de uso |
@@ -24,6 +56,26 @@ Serviço que fornece **servidores virtuais** (instâncias) na nuvem com capacida
 | **R** (Memory) | Memória | Bancos de dados em memória |
 | **G/P** (Accelerated) | GPU | Machine learning, renderização |
 | **I/D** (Storage) | Storage/IO | Data warehouses, Hadoop |
+
+### Amazon Lightsail
+
+Serviço de **VPS (Virtual Private Server) simplificado** para quem quer lançar aplicações rapidamente sem precisar entender a infraestrutura AWS em profundidade.
+
+**Inclui tudo em um pacote com preço fixo mensal:**
+
+- Servidor virtual (compute)
+- Armazenamento SSD
+- Transferência de dados
+- IP estático
+- Gerenciamento de DNS
+
+**Casos de uso:**
+
+- Blogs (WordPress), sites simples
+- Ambientes de desenvolvimento/teste
+- Aplicações pequenas com tráfego previsível
+
+**Na prova:** "VPS simples com preço fixo" ou "alternativa simples ao EC2 para aplicações pequenas" = Lightsail. Lightsail é ideal para quem está começando ou para workloads simples.
 
 ### AWS Elastic Beanstalk
 
@@ -166,6 +218,16 @@ graph LR
 - Instâncias que rodam em hardware **dedicado ao cliente**, mas sem controle do servidor físico
 - Diferença do Dedicated Host: não controla o posicionamento das instâncias no hardware
 
+### Capacity Reservations (Reservas de Capacidade)
+
+- Reserva capacidade de EC2 em uma **AZ específica** por qualquer duração
+- Garante que você **terá capacidade disponível** quando precisar
+- **Sem compromisso** de 1 ou 3 anos (diferente de Reserved Instances)
+- Pode combinar com Savings Plans ou Reserved Instances para ter desconto + garantia de capacidade
+- Cobrado pelo preço On-Demand enquanto a reserva estiver ativa (usando ou não)
+
+**Na prova:** "garantir capacidade em uma AZ" sem compromisso de longo prazo = Capacity Reservations.
+
 ---
 
 ## Resumo rápido para a prova
@@ -178,7 +240,12 @@ graph LR
 | Containers sem servidor | Fargate |
 | Escalar instâncias automaticamente | Auto Scaling |
 | Hardware AWS on-premises | Outposts |
+| VPS simples com preço fixo | Lightsail |
+| Template para lançar instâncias | AMI |
+| IP fixo para EC2 | Elastic IP |
+| Armazenamento efêmero no host | Instance Store |
 | Maior desconto, aceita interrupção | Spot Instances |
 | Compromisso 1-3 anos, carga estável | Reserved Instances |
 | Flexibilidade + desconto | Savings Plans |
 | Licenciamento por socket/core | Dedicated Hosts |
+| Garantir capacidade em uma AZ | Capacity Reservations |

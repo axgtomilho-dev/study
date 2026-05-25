@@ -86,6 +86,12 @@ Interface unificada para gerenciar projetos de desenvolvimento de software. Conf
 
 **Na prova:** "setup rápido de projeto com CI/CD" = CodeStar.
 
+### AWS CodeArtifact
+
+Repositório de **artefatos de software** gerenciado (pacotes npm, PyPI, Maven, NuGet). Permite armazenar, publicar e compartilhar pacotes internos com segurança.
+
+**Na prova:** "repositório de pacotes/artefatos" = CodeArtifact.
+
 ### Fluxo completo do pipeline AWS
 
 ```mermaid
@@ -158,6 +164,18 @@ Serviço de **rastreamento distribuído** para analisar e depurar aplicações, 
 
 **Na prova:** "rastrear requisições entre microsserviços" ou "encontrar gargalos em apps distribuídas" = X-Ray.
 
+### AWS CloudShell
+
+Terminal baseado em browser com **AWS CLI pré-instalada**. Gratuito, sem necessidade de configurar credenciais.
+
+**Na prova:** "acessar CLI da AWS sem instalar nada" = CloudShell.
+
+### AWS Cloud9
+
+**IDE na nuvem** (ambiente de desenvolvimento integrado) acessível pelo browser. Permite escrever, executar e depurar código diretamente na AWS.
+
+**Na prova:** "IDE na nuvem" = Cloud9.
+
 ```mermaid
 graph TB
     subgraph "Monitoramento AWS"
@@ -190,3 +208,6 @@ graph TB
 | Armazenar configurações/segredos (grátis) | Systems Manager Parameter Store |
 | Monitorar recursos e criar alarmes | CloudWatch |
 | Rastrear requisições entre microsserviços | X-Ray |
+| Repositório de pacotes/artefatos | CodeArtifact |
+| Terminal AWS no browser | CloudShell |
+| IDE na nuvem | Cloud9 |
